@@ -1,0 +1,9 @@
+# Optional host-only access for local development. Do not use this override on
+# the production VPS; production keeps Postgres and Redis on the private network.
+services:
+  postgres:
+    ports:
+      - "127.0.0.1:5432:5432"
+  redis:
+    ports:
+      - "127.0.0.1:6379:6379"

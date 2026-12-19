@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#262626" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Hariom Phulre — Computer Engineering student, software engineer, and competitive programmer."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Hariom Phulre — Software Engineer" />
+    <meta
+      property="og:description"
+      content="Building practical software, designing reliable systems, and solving hard problems."
+    />
+    <title>Hariom Phulre — Software Engineer</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      html,
+      body,
+      #root {
+        min-height: 100%;
+        margin: 0;
+        background: #262626;
+        color: #f2f3f4;
+      }
+
+      /* Static first paint matches the React hero while its small bundle loads. */
+      .boot-hero {
+        position: relative;
+        min-height: 100svh;
+        overflow: hidden;
+        background: #262626;
+        text-align: center;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      .boot-hero__visual {
+        position: absolute;
+        top: 37.8%;
+        left: 50%;
+        display: grid;
+        width: min(400px, 86vw);
+        aspect-ratio: 1;
+        transform: translate(-50%, -50%);
+        place-items: center;
+      }
+      .boot-hero__portrait {
+        display: grid;
+        width: clamp(220px, 15.625vw, 280px);
+        aspect-ratio: 1;
+        transform: translateZ(0);
+        place-items: center;
+        border: 3px solid rgba(255, 255, 255, .94);
+        border-radius: 50%;
+        background: #A89AF0;
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, .12);
+        color: #fff;
+        font-size: clamp(54px, 5.2vw, 68px);
+        font-weight: 500;
+        letter-spacing: -.07em;
+      }
+      .boot-hero__copy {
+        position: absolute;
+        top: 70.5%;
+        left: 50%;
+        width: min(620px, calc(100vw - 44px));
+        transform: translate(-50%, -50%);
+      }
+      .boot-hero h1 {
+        margin: 0;
+        color: #f2f3f4;
+        font-size: clamp(32px, 2vw, 38px);
+        font-weight: 400;
+        letter-spacing: -.052em;
+      }
+      .boot-hero__role {
+        margin: 12px 0 0;
+        color: #c0c2c6;
+        font-size: 13px;
+      }
+      .boot-hero__intro {
+        max-width: 500px;
+        margin: 14px auto 0;
+        color: #a0a2a6;
+        font-size: 13px;
+        line-height: 1.75;
+      }
+      @media (max-width: 760px) {
+        .boot-hero__visual {
+          top: 31.5%;
+          width: min(360px, 94vw);
+        }
+        .boot-hero__portrait {
+          width: clamp(164px, 48vw, 210px);
+        }
+        .boot-hero__copy {
+          top: 69%;
+          width: calc(100vw - 34px);
+        }
+        .boot-hero h1 { font-size: 27px; }
+        .boot-hero__role,
+        .boot-hero__intro { font-size: 10px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <main class="boot-hero">
+        <div class="boot-hero__visual" aria-hidden="true">
+          <div class="boot-hero__portrait">HP</div>
+        </div>
+        <div class="boot-hero__copy">
+          <h1>Hariom Phulre</h1>
+          <p class="boot-hero__role">Software Engineer · Competitive Programmer</p>
+          <p class="boot-hero__intro">
+            I’m a third-year Computer Engineering student focused on backend engineering, distributed systems, and building software that solves real problems.
+          </p>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
