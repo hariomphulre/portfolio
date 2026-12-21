@@ -70,6 +70,7 @@ services:
       DB_USER: ${POSTGRES_USER:-portfolio}
       DB_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
       REDIS_URL: redis://redis:6379
+      PROJECT_IMAGES_MANIFEST_URL: http://frontend:8080/project-images.json
     depends_on:
       postgres:
         condition: service_healthy

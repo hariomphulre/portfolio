@@ -9,9 +9,24 @@ let server: Server | undefined;
 let isShuttingDown = false;
 
 async function start() {
-  // Fail fast rather than accepting traffic while a required service is down.
-  await Promise.all([db.query('SELECT 1'), redis.connect()]);
-  server = app.listen(env.PORT, '0.0.0.0', () => {
+  if (env.NODE_ENV === 'development') {
+    // Keep the local API available while optional development services boot.
+    void db.query('SELECT 1').catch((error: unknown) => {
+      logger.warn({ err: error }, 'PostgreSQL is unavailable; database-backed routes will retry on request');
+    });
+    void redis.connect().catch((error: unknown) => {
+      // Stop the client's automatic reconnect loop when optional local Redis is
+      // absent; restart the API after starting Redis to re-enable the cache.
+      redis.disconnect();
+      logger.warn({ err: error }, 'Redis is unavailable; routes will use their fallback cache');
+    });
+  } else {
+    // In deployed environments, do not accept traffic until required services are ready.
+    await Promise.all([db.query('SELECT 1'), redis.connect()]);
+  }
+
+  const host = env.NODE_ENV === 'development' ? '127.0.0.1' : '0.0.0.0';
+  server = app.listen(env.PORT, host, () => {
     logger.info({ port: env.PORT }, 'Portfolio API listening');
   });
 }

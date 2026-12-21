@@ -54,10 +54,10 @@ export function BrandIcon({ name, size = 18 }: BrandIconProps) {
 
     case 'codeforces':
       return (
-        <svg {...common} fill="currentColor">
-          <path d="M3.1 6.3h2.3c.9 0 1.6.7 1.6 1.6v10.2c0 .9-.7 1.6-1.6 1.6H3.1c-.9 0-1.6-.7-1.6-1.6V7.9c0-.9.7-1.6 1.6-1.6Z" />
-          <path d="M10.85 2.6h2.3c.9 0 1.6.7 1.6 1.6v13.9c0 .9-.7 1.6-1.6 1.6h-2.3c-.9 0-1.6-.7-1.6-1.6V4.2c0-.9.7-1.6 1.6-1.6Z" />
-          <path d="M18.6 9h2.3c.9 0 1.6.7 1.6 1.6v7.5c0 .9-.7 1.6-1.6 1.6h-2.3c-.9 0-1.6-.7-1.6-1.6v-7.5c0-.9.7-1.6 1.6-1.6Z" />
+        <svg {...common} fill="currentColor" stroke="none">
+          <path className="codeforces-bar codeforces-bar--yellow" d="M3.1 6.3h2.3c.9 0 1.6.7 1.6 1.6v10.2c0 .9-.7 1.6-1.6 1.6H3.1c-.9 0-1.6-.7-1.6-1.6V7.9c0-.9.7-1.6 1.6-1.6Z" />
+          <path className="codeforces-bar codeforces-bar--blue" d="M10.85 2.6h2.3c.9 0 1.6.7 1.6 1.6v13.9c0 .9-.7 1.6-1.6 1.6h-2.3c-.9 0-1.6-.7-1.6-1.6V4.2c0-.9.7-1.6 1.6-1.6Z" />
+          <path className="codeforces-bar codeforces-bar--red" d="M18.6 9h2.3c.9 0 1.6.7 1.6 1.6v7.5c0 .9-.7 1.6-1.6 1.6h-2.3c-.9 0-1.6-.7-1.6-1.6v-7.5c0-.9.7-1.6 1.6-1.6Z" />
         </svg>
       );
 

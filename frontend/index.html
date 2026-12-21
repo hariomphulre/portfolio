@@ -7,16 +7,31 @@
     <meta name="color-scheme" content="dark" />
     <meta
       name="description"
-      content="Hariom Phulre — Computer Engineering student, software engineer, and competitive programmer."
+      content="Hariom Phulre Portfolio"
     />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Hariom Phulre — Software Engineer" />
+    <meta property="og:title" content="Hariom Phulre Portfolio" />
     <meta
       property="og:description"
-      content="Building practical software, designing reliable systems, and solving hard problems."
+      content="Hariom Phulre Portfolio"
     />
-    <title>Hariom Phulre — Software Engineer</title>
+    <title>Hariom Phulre</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="stylesheet"
+      href="https://nlohmann.me/resources/css/avenir.css"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=close,editor_choice,emoji_events,filter_alt,location_on,open_in_new,refresh,search,send,workspace_premium" />
     <style>
       html,
       body,
@@ -30,16 +45,17 @@
       /* Static first paint matches the React hero while its small bundle loads. */
       .boot-hero {
         position: relative;
-        min-height: 100svh;
+        height: 100svh;
+        min-height: 700px;
         overflow: hidden;
         background: #262626;
         text-align: center;
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-family: "avenir-web", Avenir, sans-serif;
       }
       .boot-hero__visual {
         position: absolute;
-        top: 37.8%;
-        left: 50%;
+        top: 40.5%;
+        left: calc(50% + 14px);
         display: grid;
         width: min(400px, 86vw);
         aspect-ratio: 1;
@@ -48,25 +64,34 @@
       }
       .boot-hero__portrait {
         display: grid;
-        width: clamp(220px, 15.625vw, 280px);
+        overflow: hidden;
+        width: clamp(220px, 15.625vw, 300px);
         aspect-ratio: 1;
         transform: translateZ(0);
         place-items: center;
         border: 3px solid rgba(255, 255, 255, .94);
         border-radius: 50%;
-        background: #A89AF0;
+        background: #3a3a3a;
         box-shadow: 0 0 0 1px rgba(255, 255, 255, .12);
         color: #fff;
         font-size: clamp(54px, 5.2vw, 68px);
         font-weight: 500;
         letter-spacing: -.07em;
       }
+      .boot-hero__portrait img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(1);
+      }
       .boot-hero__copy {
         position: absolute;
-        top: 70.5%;
-        left: 50%;
+        top: 76%;
+        left: calc(50% + 14px);
         width: min(620px, calc(100vw - 44px));
         transform: translate(-50%, -50%);
+        overflow-wrap: anywhere;
       }
       .boot-hero h1 {
         margin: 0;
@@ -88,20 +113,52 @@
         line-height: 1.75;
       }
       @media (max-width: 760px) {
-        .boot-hero__visual {
-          top: 31.5%;
-          width: min(360px, 94vw);
+        .boot-hero {
+          height: 100svh;
+          min-height: 780px;
         }
+        .boot-hero__visual { top: 31.5%; left: 50%; }
+        .boot-hero__visual { width: min(360px, 94vw); }
         .boot-hero__portrait {
           width: clamp(164px, 48vw, 210px);
         }
         .boot-hero__copy {
           top: 69%;
-          width: calc(100vw - 34px);
+          left: 50%;
+          width: min(620px, calc(100vw - 36px));
         }
-        .boot-hero h1 { font-size: 27px; }
-        .boot-hero__role,
-        .boot-hero__intro { font-size: 10px; }
+        .boot-hero h1 { font-size: clamp(28px, 7.5vw, 38px); line-height: 1.16; }
+        .boot-hero__role { font-size: clamp(14px, 3.6vw, 17px); line-height: 1.5; }
+        .boot-hero__intro { font-size: clamp(14px, 3.5vw, 16px); line-height: 1.65; }
+      }
+      @media (max-width: 430px) {
+        .boot-hero { min-height: 780px; }
+      }
+      @media (min-width: 761px) and (max-height: 600px) {
+        .boot-hero { height: max(100svh, 420px); min-height: 420px; }
+        .boot-hero__visual { top: 34%; left: 50%; width: min(248px, 64vh); }
+        .boot-hero__portrait { width: clamp(150px, 38vh, 180px); }
+        .boot-hero__copy { top: 78%; left: 50%; width: min(620px, calc(100vw - 36px)); }
+        .boot-hero h1 { font-size: clamp(26px, 4vh, 32px); }
+        .boot-hero__role { margin-top: 7px; font-size: 14px; }
+        .boot-hero__intro { margin-top: 6px; font-size: 13px; line-height: 1.35; }
+      }
+      @media (max-width: 760px) and (max-height: 560px) {
+        .boot-hero { height: max(100svh, 420px); min-height: 420px; }
+        .boot-hero__visual { top: 31.5%; left: 50%; width: min(248px, 76vw, 64vh); }
+        .boot-hero__portrait { width: clamp(148px, 42vw, 180px); }
+        .boot-hero__copy { top: 80%; left: 50%; }
+        .boot-hero h1 { font-size: clamp(27px, 5vw, 32px); }
+        .boot-hero__role { margin-top: 7px; font-size: 14px; }
+        .boot-hero__intro { margin-top: 6px; font-size: 13px; line-height: 1.35; }
+      }
+      @media (max-width: 360px) and (max-height: 560px) {
+        .boot-hero__visual { width: min(208px, 68vw, 56vh); }
+        .boot-hero__portrait { width: clamp(130px, 40vw, 145px); }
+        .boot-hero__copy { top: 80%; }
+        .boot-hero h1 { font-size: 26px; }
+        .boot-hero__role { font-size: 13px; }
+        .boot-hero__intro { font-size: 12px; line-height: 1.3; }
       }
     </style>
   </head>
@@ -109,13 +166,13 @@
     <div id="root">
       <main class="boot-hero">
         <div class="boot-hero__visual" aria-hidden="true">
-          <div class="boot-hero__portrait">HP</div>
+          <div class="boot-hero__portrait"><img src="/images/pfp.png" alt="" /></div>
         </div>
         <div class="boot-hero__copy">
           <h1>Hariom Phulre</h1>
           <p class="boot-hero__role">Software Engineer · Competitive Programmer</p>
           <p class="boot-hero__intro">
-            I’m a third-year Computer Engineering student focused on backend engineering, distributed systems, and building software that solves real problems.
+            I’m a third-year Computer Engineering student at Dr. DY Patil Institute of Technology, Pune. Focused on backend engineering, distributed systems, system design, and building software that solves real problems.
           </p>
         </div>
       </main>

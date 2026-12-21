@@ -31,6 +31,21 @@ hariom-portfolio/
 
 ## 1. Personalise the content
 
+### Project screenshots
+
+Place screenshots in `frontend/public/images/projects/<project-name>/`. The same
+layout is also supported under `frontend/public/images/hackathons/`, which takes
+priority for matching folder names. Folder names match the repository or project
+name after punctuation and case are removed. Set `imageFolder` in the project
+entry in `frontend/src/data/portfolio.ts` when the folder has a different name.
+The gallery uses up to five distinct images per folder in filename order.
+
+The frontend generates `project-images.json` during the build. The API caches
+the manifest in Redis for 30 seconds and falls back to a local cache if Redis is
+unavailable. Docker Compose supplies the frontend manifest URL. For another
+deployment, set `PROJECT_IMAGES_MANIFEST_URL` to the URL of that file and rebuild
+the frontend when screenshots change. Local development discovers files on demand.
+
 The main content is centralised in `frontend/src/data/portfolio.ts`.
 
 - Update `profile` for your headline, summary, education and location.
@@ -64,28 +79,24 @@ npm install --prefix backend
 npm install --prefix frontend
 ```
 
-Build the API once and apply the database migration before starting the servers:
+Build the API once and apply all database migrations before starting the servers:
 
 ```bash
 npm run build --prefix backend
 npm run migrate --prefix backend
 ```
 
-Run the API in one terminal:
+Start both the API and frontend together from the repository root:
 
 ```bash
-npm run dev --prefix backend
+npm run dev
 ```
 
-Run the frontend in another terminal:
+The same launcher is available as `npm run dev` from `frontend/` for people who open that folder as their workspace.
 
-```bash
-npm run dev --prefix frontend
-```
+Open `http://localhost:5173`. The dev command starts the API on `127.0.0.1:4000` and Vite proxies `/api` to it. The API remains available in development if PostgreSQL or Redis are still starting; start those services with the Compose command above to enable durable database and Redis caching.
 
-Open `http://localhost:5173`. Vite proxies `/api` to `http://localhost:4000`.
-
-The API stores contact messages in PostgreSQL. It does not currently send email notifications; see **Contact messages** below for how to inspect them. Run `npm install` in each app directory before deployment; once the registry is reachable, commit the generated `package-lock.json` files so subsequent installs can be fully lockfile-pinned.
+The API stores contact messages and coding-profile stats in PostgreSQL, with coding stats also cached in Redis. It does not currently send email notifications; see **Contact messages** below for how to inspect them. Run `npm install` in each app directory before deployment; once the registry is reachable, commit the generated `package-lock.json` files so subsequent installs can be fully lockfile-pinned.
 
 ## 3. Run the complete stack with Docker
 

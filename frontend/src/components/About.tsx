@@ -1,42 +1,17 @@
-import { profile } from '../data/portfolio';
-import { Reveal } from './Reveal';
-import { SectionHeading } from './SectionHeading';
+const highlights = [
+  'Full Stack Dev (Node.js, React, Next.js, PostgreSQL, MongoDB)',
+  'Focused on Problem Solving, Distributed System, System Design',
+  'Manage and deploy projects on VPS',
+  '5× Hackathon & Codeathon Winner',
+  '1,000+ DSA problems solved',
+  'B.E. in Computer Engineering (2024–2028) · CGPA 8.38 / 10.00',
+  'Dr. D. Y. Patil Institute of Technology, Pune',
+];
 
 export function About() {
-  return (
-    <section className="section section--about" id="about">
-      <Reveal parallax={0.025}>
-        <SectionHeading
-          index="01"
-          eyebrow="A little about me"
-          title="Engineering with intent."
-          description="A quick introduction, without the long read."
-        />
-      </Reveal>
-      <div className="about-grid">
-        <Reveal className="about-copy" parallax={0.035}>
-          <p className="about-copy__lead">{profile.summary}</p>
-          <p>{profile.about}</p>
-        </Reveal>
-        <Reveal className="about-facts" delay={70} parallax={0.045}>
-          <div className="fact-row">
-            <span className="fact-row__label">Currently</span>
-            <strong>{profile.education.status}</strong>
-          </div>
-          <div className="fact-row">
-            <span className="fact-row__label">Studying</span>
-            <strong>{profile.degree}</strong>
-          </div>
-          <div className="fact-row">
-            <span className="fact-row__label">Based in</span>
-            <strong>{profile.education.location}</strong>
-          </div>
-          <div className="fact-row">
-            <span className="fact-row__label">Focus</span>
-            <strong>Backend · Systems · Algorithms</strong>
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
+  return <section className="section portfolio-section" id="about">
+      <h2>About Me</h2>
+      <ul className="about-highlights">{highlights.map(item => <li key={item}>{item}</li>)}</ul>
+    </section>;
 }
+

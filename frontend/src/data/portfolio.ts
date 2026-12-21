@@ -22,10 +22,21 @@ export type Project = {
   eyebrow: string;
   description: string;
   tags: string[];
+  domains?: string[];
   status?: string;
   href?: string;
   sourceHref?: string;
+  imageFolder?: string;
+  titleBreakBefore?: string;
 };
+
+export function projectAnchor(name: string): string {
+  return 'project-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+export function projectPath(name: string): string {
+  return '/projects/' + projectAnchor(name).slice('project-'.length);
+}
 
 export type Achievement = {
   title: string;
@@ -40,7 +51,7 @@ export const profile = {
   degree: 'B.E. in Computer Engineering',
   intro: 'I build practical software, design reliable systems, and enjoy solving hard problems.',
   summary:
-    'I’m a third-year Computer Engineering student focused on backend engineering, distributed systems, and building software that solves real problems.',
+    'I’m a third-year Computer Engineering student\nfocused on backend engineering, distributed systems, system design\nand building scalable software that solves real problems.',
   about:
     'I enjoy working across the full lifecycle of a product: understanding the problem, designing the system, implementing it, and making it reliable in production. Outside project work, competitive programming keeps my problem-solving fundamentals sharp.',
   education: {
@@ -49,30 +60,70 @@ export const profile = {
     location: 'Pune, India',
     status: 'Third year · Currently pursuing',
   },
-  // Add your own compressed square portrait at public/images/profile.webp and
-  // set this value to '/images/profile.webp'. The reference portrait is not used.
-  photoSrc: '',
+  photoSrc: '/images/pfp.png',
 };
 
 export const navigation = [
   { label: 'About', href: '#about' },
+  { label: 'Resume', href: '/files/HariomPhulre_Resume.pdf' },
+  { label: 'Coding Profiles', href: '#coding-profiles' },
   { label: 'Projects', href: '#work' },
-  { label: 'Expertise', href: '#focus' },
-  { label: 'Education', href: '#education' },
-  { label: 'Recognition', href: '#achievements' },
+  { label: 'Hackathons', href: '#hackathons' },
+  { label: 'Skills', href: '#skills' },
   { label: 'Contact', href: '#contact' },
 ];
 
 export const projects: Project[] = [
   {
     name: 'Signal-X',
-    eyebrow: 'Smart traffic · Surveillance · Emergency response',
-    description:
-      'A traffic intelligence platform that combines computer-vision monitoring, violation detection, live traffic analytics, and priority routing for emergency vehicles.',
-    tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'Redis', 'Docker', 'YOLO', 'FastAPI'],
-    status: 'Active development',
+    eyebrow: 'Traffic intelligence',
+    domains: ['Machine Learning', 'Live Streaming', 'Algorithm'],
+    description: 'Computer vision for traffic monitoring, violation detection, and priority routing for emergency vehicles.',
+    tags: ['Next.js', 'React.js', 'TypeScript', 'Docker', 'HLS', 'FFmpeg', 'Nginx', 'VPS', 'AWS S3', 'Computer Vision', 'YOLOv11', 'OCR', 'Redis', 'PostgreSQL', 'GitHub Actions'],
     href: 'https://signal-x.hariomphulre.tech',
     sourceHref: 'https://github.com/hariomphulre/signal-x',
+  },
+  {
+    name: 'NeuroBloom',
+    eyebrow: 'Education technology',
+    domains: ['AI', 'Machine Learning'],
+    description: 'A learning assessment platform for children, with reports and personalized learning paths.',
+    tags: ['Flask', 'React.js', 'Python', 'Docker', 'PostgreSQL', 'Face Recognition', 'Cloudinary'],
+    href: 'https://neuro-bloom-pi.vercel.app/',
+    sourceHref: 'https://github.com/hariomphulre/Neurobloom',
+  },
+  {
+    name: 'Farmmate',
+    eyebrow: 'Agriculture technology',
+    domains: ['AI', 'Machine Learning', 'Satellite Imagery', 'Cloud', 'IoT'],
+    description: 'Climate and farm analytics, crop disease detection, and tools for agricultural collaboration.',
+    tags: ['Node.js', 'React.js', 'JavaScript', 'Docker', 'PostgreSQL', 'VPS', 'Nginx', 'Google Earth Engine', 'Google Cloud', 'Firebase', 'YOLOv11', 'GitHub Actions', 'Raspberry Pi'],
+    href: 'https://farmmate.hariomphulre.tech',
+    sourceHref: 'https://github.com/hariomphulre/Farmmate',
+  },
+  {
+    name: 'Community Waste Management',
+    eyebrow: 'Civic technology',
+    description: 'A platform for citizen participation and streamlined waste collection.',
+    tags: ['Web platform', 'Civic technology'],
+    sourceHref: 'https://github.com/hariomphulre/community-waste-management',
+  },
+  {
+    name: 'Escrow Based Transaction System',
+    titleBreakBefore: 'Transaction',
+    domains: ['Blockchain'],
+    imageFolder: 'escro',
+    eyebrow: 'Blockchain',
+    description: 'An escrow transaction project built around Algorand smart contracts.',
+    tags: ['Node.js', 'React.js', 'TypeScript', 'MongoDB', 'Smart Contracts', 'Algorand', 'Pera Wallet'],
+    sourceHref: 'https://github.com/hariomphulre/Escrow-Based-Transcation-System',
+  },
+  {
+    name: 'Misinformation & Threat Detection',
+    eyebrow: 'Information analysis',
+    description: 'A project exploring misinformation and threat detection.',
+    tags: ['Information analysis'],
+    sourceHref: 'https://github.com/hariomphulre/Misinfo-and-Threat-Detection-System',
   },
 ];
 
@@ -157,7 +208,7 @@ export const orbitActions: OrbitAction[] = [
   {
     id: 'github',
     label: 'GitHub',
-    tooltip: 'my software',
+    tooltip: 'checkout my softwares',
     icon: 'github',
     brandColor: '#181717',
     href: profileLinks[1].href,
@@ -193,7 +244,7 @@ export const orbitActions: OrbitAction[] = [
   {
     id: 'hackerrank',
     label: 'HackerRank',
-    tooltip: 'my skills and certificates',
+    tooltip: 'my first coding platform',
     icon: 'hackerrank',
     brandColor: '#00EA64',
     href: profileLinks[5].href,

@@ -1,13 +1,19 @@
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { db } from './config/db';
 import { logger } from './utils/logger';
 
 async function migrate() {
-  const migrationPath = resolve(process.cwd(), 'migrations/001_create_contact_messages.sql');
-  const sql = await readFile(migrationPath, 'utf8');
-  await db.query(sql);
-  logger.info('Database migrations completed');
+  const migrationDirectory = resolve(process.cwd(), 'migrations');
+  const migrationFiles = (await readdir(migrationDirectory))
+    .filter((file) => /^\d+_[\w-]+\.sql$/.test(file))
+    .sort();
+
+  for (const file of migrationFiles) {
+    const sql = await readFile(resolve(migrationDirectory, file), 'utf8');
+    await db.query(sql);
+    logger.info({ migration: file }, 'Database migration completed');
+  }
 }
 
 migrate()

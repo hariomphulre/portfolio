@@ -7,6 +7,12 @@ import { redis } from './config/redis';
 import { env } from './config/env';
 import { errorHandler, notFound } from './middleware/errorHandler';
 import contactRouter from './routes/contact';
+import codingStatsRouter from './routes/codingStats';
+import profileCardsRouter from './routes/profileCards';
+import codeforcesProfileRouter from './routes/codeforcesProfile';
+import codechefProfileRouter from './routes/codechefProfile';
+import projectImagesRouter from './routes/projectImages';
+import projectReadmeRouter from './routes/projectReadme';
 import { logger } from './utils/logger';
 
 export const app = express();
@@ -46,7 +52,24 @@ app.get('/health/ready', async (_request, response) => {
 app.get('/api/v1', (_request, response) => {
   response.json({ name: 'Hariom Phulre Portfolio API', version: '1.0.0' });
 });
+app.get('/api/v1/projects', async (_request, response) => {
+  try {
+    const upstream = await fetch('https://api.github.com/users/hariomphulre/repos?per_page=100&sort=updated', {
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!upstream.ok) throw new Error('GitHub projects unavailable');
+    response.json(await upstream.json());
+  } catch {
+    response.status(503).json({ error: 'Projects are temporarily unavailable.' });
+  }
+});
 app.use('/api/v1/contact', contactRouter);
+app.use('/api/v1/project-images', projectImagesRouter);
+app.use('/api/v1/project-readme', projectReadmeRouter);
+app.use('/api/v1/coding-stats', codingStatsRouter);
+app.use('/api/v1/profile-cards', profileCardsRouter);
+app.use('/api/v1/codeforces-profile', codeforcesProfileRouter);
+app.use('/api/v1/codechef-profile', codechefProfileRouter);
 
 app.use(notFound);
 app.use(errorHandler);

@@ -1,32 +1,27 @@
-import type { Project } from '../data/portfolio';
+import { projectAnchor, projectPath, type Project } from '../data/portfolio';
+import { ProjectGallery } from './ProjectGallery';
+import { ProjectTechTags } from './ProjectTechTags';
 
-function ArrowIcon() {
+export function ProjectCard({ project, images = [] }: { project: Project; images?: string[] }) {
+  const titleBreak = project.titleBreakBefore ? project.name.indexOf(project.titleBreakBefore) : -1;
   return (
-    <svg viewBox="0 0 16 16" aria-hidden="true">
-      <path d="M3.5 12.5 12 4m0 0H5m7 0v7" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-export function ProjectCard({ project, index }: { project: Project; index: string }) {
-  return (
-    <article className="project-card">
-      <div className="project-card__topline">
-        <span className="project-card__index">{index}</span>
-        {project.status ? <span className="status-label"><i />{project.status}</span> : null}
+    <article className="project-card" id={projectAnchor(project.name)} tabIndex={-1}>
+      <ProjectGallery name={project.name} images={images} />
+      <div className="project-card__body">
+      <div className="project-card__heading">
+        <h3>{titleBreak > 0 ? <>{project.name.slice(0, titleBreak).trimEnd()}<br />{project.name.slice(titleBreak)}</> : project.name}</h3>
+        {project.domains && <ul className="project-domains" aria-label="Project domains">
+          {project.domains.map(domain => <li key={domain}>{domain}</li>)}
+        </ul>}
       </div>
-      <p className="project-card__eyebrow">{project.eyebrow}</p>
-      <h3>{project.name}</h3>
       <p className="project-card__description">{project.description}</p>
-      <ul className="tag-list" aria-label="Technologies">
-        {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
-      </ul>
-      {(project.href || project.sourceHref) ? (
-        <div className="project-card__links">
-          {project.href ? <a href={project.href} target="_blank" rel="noreferrer">Live project <ArrowIcon /></a> : null}
-          {project.sourceHref ? <a href={project.sourceHref} target="_blank" rel="noreferrer">Source code <ArrowIcon /></a> : null}
-        </div>
-      ) : null}
+      <ProjectTechTags tags={project.tags} />
+      <div className="project-card__links">
+        <a href={projectPath(project.name)}>Details</a>
+        {project.sourceHref && <a href={project.sourceHref} target="_blank" rel="noreferrer">GitHub</a>}
+        {project.href && <a href={project.href} target="_blank" rel="noreferrer">Live</a>}
+      </div>
+      </div>
     </article>
   );
 }
