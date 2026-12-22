@@ -60,6 +60,8 @@ services:
       context: ./backend
       dockerfile: Dockerfile
     restart: unless-stopped
+    # Apply the idempotent schema migrations before serving requests on a fresh volume.
+    command: ["sh", "-c", "node dist/migrate.js && exec node dist/server.js"]
     environment:
       NODE_ENV: production
       PORT: 4000

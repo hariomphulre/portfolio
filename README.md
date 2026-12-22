@@ -106,12 +106,10 @@ For a local container run:
 
 ```bash
 docker compose build backend frontend
-docker compose up -d postgres redis
-docker compose run --rm backend node dist/migrate.js
-docker compose up -d backend frontend
+docker compose up -d
 ```
 
-The site is available at `http://127.0.0.1:8080`. The frontend container's Nginx serves the static site and proxies `/api/*` to Express. In production, PostgreSQL and Redis are not published to the host and live on an internal Docker network. The optional `docker-compose.dev.yml` exposes them only on loopback for local development.
+The backend applies the idempotent database migrations on startup. The site is available at `http://127.0.0.1:8080`. The frontend container's Nginx serves the static site and proxies `/api/*` to Express. In production, PostgreSQL and Redis are not published to the host and live on an internal Docker network. The optional `docker-compose.dev.yml` exposes them only on loopback for local development.
 
 Useful commands:
 
